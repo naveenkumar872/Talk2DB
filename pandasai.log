@@ -1,0 +1,1458 @@
+2026-06-12 10:40:19 [INFO] Question: plot a bar chart
+2026-06-12 10:40:19 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 10:40:19 [INFO] Prompt ID: 926435ec-ef28-4276-b78f-3b30ccd00d4a
+2026-06-12 10:40:19 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 10:40:19 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 10:40:19 [INFO] Executing Step 1: CacheLookup
+2026-06-12 10:40:19 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 10:40:19 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ plot a bar chart
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+2026-06-12 10:40:19 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 10:40:19 [ERROR] Pipeline failed on step 3: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-06-12 10:42:12 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 10:42:12 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 10:42:12 [INFO] Prompt ID: 4bc43bdf-8929-4ff5-9826-2826ae83238f
+2026-06-12 10:42:12 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 10:42:12 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 10:42:12 [INFO] Executing Step 1: CacheLookup
+2026-06-12 10:42:12 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 10:42:13 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ plot a bar chart of a vs b
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+2026-06-12 10:42:13 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 10:42:15 [INFO] Prompt used:
+            
+dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+
+
+Update this initial code:
+```python
+# TODO: import the required dependencies
+import pandas as pd
+
+# Write code here
+
+# Declare result var: 
+type (possible values "string", "number", "dataframe", "plot"). Examples: { "type": "string", "value": f"The highest salary is {highest_salary}." } or { "type": "number", "value": 125 } or { "type": "dataframe", "value": pd.DataFrame({...}) } or { "type": "plot", "value": "temp_chart.png" }
+
+```
+
+
+
+### QUERY
+ plot a bar chart of a vs b
+
+Variable `dfs: list[pd.DataFrame]` is already declared.
+
+At the end, declare "result" variable as a dictionary of type and value.
+
+If you are asked to plot a chart, use "matplotlib" for charts, save as png.
+
+
+Generate python code and return full updated code:
+            
+2026-06-12 10:42:15 [INFO] Code generated:
+            ```
+            # TODO: import the required dependencies
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Write code here
+df = dfs[0]
+
+# Create the bar chart
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+
+# Add labels and title
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a']) # Ensure all 'a' values are shown as ticks
+
+# Save the plot
+plot_filename = 'temp_chart.png'
+plt.savefig(plot_filename)
+plt.close() # Close the plot to free up memory
+
+# Declare result var: 
+result = { "type": "plot", "value": plot_filename }
+            ```
+            
+2026-06-12 10:42:15 [INFO] Executing Step 4: CachePopulation
+2026-06-12 10:42:15 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 10:42:15 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 10:42:15 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 10:42:15 [INFO] Executing Step 6: CodeExecution
+2026-06-12 10:56:03 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 10:56:03 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 10:56:03 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 10:56:03 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 10:56:03 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 10:56:03 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 10:56:16 [ERROR] Pipeline failed on step 1: No code found in the response
+2026-06-12 10:56:16 [ERROR] Pipeline failed on step 6: No code found in the response
+2026-06-12 11:08:01 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:08:03 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 11:08:03 [INFO] Prompt ID: bbf75f93-ce18-48b7-a530-3ab4f6ae2942
+2026-06-12 11:08:03 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:08:03 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:08:03 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:08:03 [INFO] Using cached response
+2026-06-12 11:08:03 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:08:03 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:08:03 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:08:03 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:08:03 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:08:03 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:08:03 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:08:03 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:08:03 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:08:03 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:08:10 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:08:10 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:08:10 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:08:10 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:08:10 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:08:10 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:08:16 [ERROR] Pipeline failed on step 1: No code found in the response
+2026-06-12 11:08:16 [ERROR] Pipeline failed on step 6: No code found in the response
+2026-06-12 11:08:42 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:08:43 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 11:08:43 [INFO] Prompt ID: 64481bca-647e-4d5e-a7f8-e24cd492927c
+2026-06-12 11:08:43 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:08:43 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:08:43 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:08:43 [INFO] Using cached response
+2026-06-12 11:08:43 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:08:43 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:08:43 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:08:43 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:08:43 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:08:43 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:08:43 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:08:43 [ERROR] Pipeline failed on step 5: 'PipelineContext' object has no attribute 'prompt_id'
+2026-06-12 11:13:00 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:13:00 [INFO] Running PandasAI with langchain_chat-google-generative-ai LLM...
+2026-06-12 11:13:00 [INFO] Prompt ID: 5acec7bb-a0e7-4ec9-a454-330c8a283380
+2026-06-12 11:13:00 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:13:00 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:13:00 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:13:00 [INFO] Using cached response
+2026-06-12 11:13:00 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:13:00 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:13:00 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:13:00 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:13:00 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:13:00 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:13:00 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:13:00 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:13:00 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:13:00 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:13:01 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:13:01 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:13:01 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:13:01 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:13:01 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:13:01 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:13:01 [INFO] AFC is enabled with max remote calls: 10.
+2026-06-12 11:13:03 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-06-12 11:13:03 [INFO] Retrying google.genai._api_client.BaseApiClient._request_once in 1.1731120811257418 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-06-12 11:13:20 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-06-12 11:13:20 [INFO] Prompt used:
+            
+dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-06-12 11:13:20 [INFO] Code generated:
+            ```
+            import matplotlib.pyplot as plt
+
+df = dfs[0]
+
+# Create a figure object and store it
+fig = plt.figure(figsize=(8, 6))
+
+# Plot the bar chart on the current axes
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+
+# Set the result to the matplotlib figure object directly.
+# In environments like PandasAI, returning the figure object allows the system
+# to handle saving and displaying the plot as required.
+result = fig
+
+# Remove plt.savefig() and plt.close() as the calling environment (e.g., PandasAI)
+# is expected to handle the returned figure object (fig) for saving and cleanup.
+# plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+# plt.savefig(plot_filename)
+# plt.close()
+            ```
+            
+2026-06-12 11:13:20 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:13:20 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:13:20 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig = plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = fig
+        ```
+2026-06-12 11:13:21 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:13:21 [WARNING] Failed to execute code retrying with a correction framework [retry number: 2]
+2026-06-12 11:13:21 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:13:21 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:13:21 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+fig = plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = fig
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:13:21 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:13:21 [INFO] AFC is enabled with max remote calls: 10.
+2026-06-12 11:13:22 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-06-12 11:13:22 [INFO] Retrying google.genai._api_client.BaseApiClient._request_once in 1.7708892605073823 seconds as it raised ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}.
+2026-06-12 11:13:57 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-06-12 11:13:57 [INFO] Prompt used:
+            
+dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+fig = plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = fig
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-06-12 11:13:57 [INFO] Code generated:
+            ```
+            import matplotlib.pyplot as plt
+import pandas as pd
+
+df = dfs[0]
+
+# Create a figure and a set of subplots (axes)
+fig, ax = plt.subplots(figsize=(8, 6))
+
+# Plot the bar chart on the axes object
+ax.bar(df['a'], df['b'], color='skyblue')
+
+# Set labels and title using the axes object methods
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+
+# Set x-ticks using the axes object method
+ax.set_xticks(df['a'])
+
+# Adjust layout to prevent labels from overlapping
+fig.tight_layout()
+
+# The result should be the Figure object
+result = fig
+            ```
+            
+2026-06-12 11:13:57 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:13:57 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+fig.tight_layout()
+result = fig
+        ```
+2026-06-12 11:13:58 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:13:58 [WARNING] Failed to execute code retrying with a correction framework [retry number: 3]
+2026-06-12 11:13:58 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:13:58 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:13:58 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+fig.tight_layout()
+result = fig
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:13:58 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:13:58 [INFO] AFC is enabled with max remote calls: 10.
+2026-06-12 11:14:12 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+2026-06-12 11:14:12 [INFO] Prompt used:
+            
+dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+fig.tight_layout()
+result = fig
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-06-12 11:14:12 [INFO] Code generated:
+            ```
+            import matplotlib.pyplot as plt
+import pandas as pd
+from pandasai.helpers.plot import Plot
+
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+fig.tight_layout()
+result = Plot(fig)
+            ```
+            
+2026-06-12 11:14:12 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:14:12 [ERROR] Pipeline failed on step 2: Generated code includes import of pandasai which is not in whitelist.
+2026-06-12 11:14:12 [ERROR] Pipeline failed on step 6: Generated code includes import of pandasai which is not in whitelist.
+2026-06-12 11:14:27 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:14:28 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 11:14:28 [INFO] Prompt ID: 28bb8b2a-587e-435f-a6b1-47f2e85e18fc
+2026-06-12 11:14:28 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:14:28 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:14:28 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:14:28 [INFO] Using cached response
+2026-06-12 11:14:28 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:14:28 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:14:28 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:14:28 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:14:28 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:14:28 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:14:28 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:14:28 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:14:28 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:14:28 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:14:28 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:14:28 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:14:28 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:14:28 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:14:28 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 2
+      - 1
+    - name: b
+      type: int64
+      samples:
+      - 4
+      - 3
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:14:28 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:14:35 [INFO] Prompt used:
+            
+dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 2
+      - 1
+    - name: b
+      type: int64
+      samples:
+      - 4
+      - 3
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+            
+2026-06-12 11:14:35 [INFO] Code generated:
+            ```
+            The error InvalidOutputValueMismatch: Value must match with type plot typically indicates that the plot_filename provided in the result dictionary is not considered a valid or accessible path
+            ```
+            
+2026-06-12 11:14:35 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:14:35 [ERROR] Pipeline failed on step 2: invalid syntax (<unknown>, line 1)
+2026-06-12 11:14:36 [ERROR] Pipeline failed on step 6: invalid syntax (<unknown>, line 1)
+2026-06-12 11:15:31 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:15:31 [INFO] Running PandasAI with langchain_chat-google-generative-ai LLM...
+2026-06-12 11:15:31 [INFO] Prompt ID: 9aac0cc4-ea7e-4f45-ad26-b1ae98a2cf18
+2026-06-12 11:15:31 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:15:31 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:15:31 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:15:31 [INFO] Using cached response
+2026-06-12 11:15:31 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:15:31 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:15:31 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:15:31 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:15:31 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:15:31 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:15:31 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:15:31 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:15:31 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:15:31 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:15:32 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:15:32 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:15:32 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:15:32 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:15:32 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:15:32 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:15:32 [INFO] AFC is enabled with max remote calls: 10.
+2026-06-12 11:15:32 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent "HTTP/1.1 404 Not Found"
+2026-06-12 11:15:32 [ERROR] Pipeline failed on step 1: Error calling model 'gemini-1.5-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-06-12 11:15:32 [ERROR] Pipeline failed on step 6: Error calling model 'gemini-1.5-pro' (NOT_FOUND): 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}
+2026-06-12 11:20:51 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:20:51 [INFO] Running PandasAI with custom-gemini LLM...
+2026-06-12 11:20:51 [INFO] Prompt ID: 9eefbe1e-820a-4822-b504-fb17191866e3
+2026-06-12 11:20:51 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:20:51 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:20:51 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:20:51 [INFO] Using cached response
+2026-06-12 11:20:51 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:20:51 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:20:51 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:20:51 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:20:51 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:20:51 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:20:51 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:20:51 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:20:51 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:20:51 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:20:51 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:20:51 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:20:51 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:20:51 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:20:51 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 2
+      - 1
+    - name: b
+      type: int64
+      samples:
+      - 4
+      - 3
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:20:51 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:20:55 [INFO] Prompt used:
+            None
+            
+2026-06-12 11:20:55 [INFO] Code generated:
+            ```
+            df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = {'type': 'plot', 'value': plt.gcf()}
+            ```
+            
+2026-06-12 11:20:55 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:20:55 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = {'type': 'plot', 'value': plt.gcf()}
+        ```
+2026-06-12 11:20:55 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:20:55 [WARNING] Failed to execute code retrying with a correction framework [retry number: 2]
+2026-06-12 11:20:55 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:20:55 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:20:55 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 2
+      - 1
+    - name: b
+      type: int64
+      samples:
+      - 4
+      - 3
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+result = {'type': 'plot', 'value': plt.gcf()}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:20:55 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:21:26 [INFO] Prompt used:
+            None
+            
+2026-06-12 11:21:26 [INFO] Code generated:
+            ```
+            import matplotlib.pyplot as plt
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+result = {'type': 'plot', 'value': fig}
+            ```
+            
+2026-06-12 11:21:26 [INFO] Executing Step 2: CodeCleaning
+2026-06-12 11:21:26 [INFO] 
+Code running:
+```
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+result = {'type': 'plot', 'value': fig}
+        ```
+2026-06-12 11:21:26 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:21:26 [WARNING] Failed to execute code retrying with a correction framework [retry number: 3]
+2026-06-12 11:21:26 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:21:26 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:21:26 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 2
+      - 1
+    - name: b
+      type: int64
+      samples:
+      - 4
+      - 3
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.bar(df['a'], df['b'], color='skyblue')
+ax.set_xlabel('a')
+ax.set_ylabel('b')
+ax.set_title('Bar Chart of a vs b')
+ax.set_xticks(df['a'])
+result = {'type': 'plot', 'value': fig}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:21:26 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:21:29 [ERROR] Pipeline failed on step 1: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash
+Please retry in 30.710861414s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 5
+}
+, retry_delay {
+  seconds: 30
+}
+]
+2026-06-12 11:21:29 [ERROR] Pipeline failed on step 6: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash
+Please retry in 30.710861414s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 5
+}
+, retry_delay {
+  seconds: 30
+}
+]
+2026-06-12 11:21:36 [INFO] Question: plot a bar chart of a vs b
+2026-06-12 11:21:36 [INFO] Running PandasAI with google-gemini LLM...
+2026-06-12 11:21:36 [INFO] Prompt ID: b8cd72a0-9ffa-4784-a443-7563be770134
+2026-06-12 11:21:36 [INFO] Executing Pipeline: GenerateChatPipeline
+2026-06-12 11:21:36 [INFO] Executing Step 0: ValidatePipelineInput
+2026-06-12 11:21:36 [INFO] Executing Step 1: CacheLookup
+2026-06-12 11:21:36 [INFO] Using cached response
+2026-06-12 11:21:36 [INFO] Executing Step 2: PromptGeneration
+2026-06-12 11:21:36 [INFO] Executing Step 2: Skipping...
+2026-06-12 11:21:37 [INFO] Executing Step 3: CodeGenerator
+2026-06-12 11:21:37 [INFO] Executing Step 3: Skipping...
+2026-06-12 11:21:37 [INFO] Executing Step 4: CachePopulation
+2026-06-12 11:21:37 [INFO] Executing Step 4: Skipping...
+2026-06-12 11:21:37 [INFO] Executing Step 5: CodeCleaning
+2026-06-12 11:21:37 [INFO] Saving charts to D:\Talk2DB(working2)\Talk2DB\exports\charts\temp_chart.png
+2026-06-12 11:21:37 [INFO] 
+Code running:
+```
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+        ```
+2026-06-12 11:21:37 [INFO] Executing Step 6: CodeExecution
+2026-06-12 11:21:37 [ERROR] Failed with error: Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+2026-06-12 11:21:37 [WARNING] Failed to execute code retrying with a correction framework [retry number: 1]
+2026-06-12 11:21:37 [INFO] Executing Pipeline: ErrorCorrectionPipeline
+2026-06-12 11:21:37 [INFO] Executing Step 0: ErrorPromptGeneration
+2026-06-12 11:21:37 [INFO] Using prompt: dfs[0]:
+  name: null
+  description: null
+  type: pd.DataFrame
+  rows: 2
+  columns: 2
+  schema:
+    fields:
+    - name: a
+      type: int64
+      samples:
+      - 1
+      - 2
+    - name: b
+      type: int64
+      samples:
+      - 3
+      - 4
+
+
+The user asked the following question:
+### QUERY
+ plot a bar chart of a vs b
+
+You generated this python code:
+df = dfs[0]
+plt.figure(figsize=(8, 6))
+plt.bar(df['a'], df['b'], color='skyblue')
+plt.xlabel('a')
+plt.ylabel('b')
+plt.title('Bar Chart of a vs b')
+plt.xticks(df['a'])
+plot_filename = 'D:/Talk2DB(working2)/Talk2DB/exports/charts/temp_chart.png'
+plt.savefig(plot_filename)
+plt.close()
+result = {'type': 'plot', 'value': plot_filename}
+
+It fails with the following error:
+Traceback (most recent call last):
+  File "D:\Talk2DB(working2)\Talk2DB\.venv\lib\site-packages\pandasai\pipelines\chat\code_execution.py", line 100, in execute
+    raise InvalidOutputValueMismatch(
+pandasai.exceptions.InvalidOutputValueMismatch: Value must match with type plot
+
+
+Fix the python code above and return the new python code:
+2026-06-12 11:21:37 [INFO] Executing Step 1: CodeGenerator
+2026-06-12 11:21:37 [ERROR] Pipeline failed on step 1: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash
+Please retry in 22.401361918s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 5
+}
+, retry_delay {
+  seconds: 22
+}
+]
+2026-06-12 11:21:37 [ERROR] Pipeline failed on step 6: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-2.5-flash
+Please retry in 22.401361918s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.5-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+  quota_value: 5
+}
+, retry_delay {
+  seconds: 22
+}
+]
