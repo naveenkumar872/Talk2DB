@@ -1,51 +1,45 @@
+# Core imports
 import os
 import sqlite3
-import snowflake.connector
-import openai
-from flask import Flask, request, jsonify
-from datetime import datetime
-from dotenv import load_dotenv
-from contextlib import closing
-from pandasai import SmartDataframe
-from pandasai.llm.google_gemini import GoogleGemini
-import pandas as pd
-import matplotlib.pyplot as plt
-from langchain_community.chat_models import ChatOpenAI
-import os
 import base64
 import io
 import logging
-from flask_cors import CORS 
-import matplotlib
-from datetime import datetime, timedelta
-import google.generativeai as genai
-import regex as re
-import pymysql
 import certifi
 
+# Third-party imports
+import pandas as pd
+import matplotlib
+import matplotlib.pyplot as plt
+import pymysql
+import regex as re
+import google.generativeai as genai
+from dotenv import load_dotenv
+from datetime import datetime, timedelta
+from contextlib import closing
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 from pymongo import MongoClient
 from werkzeug.security import generate_password_hash, check_password_hash
-import os
-from dotenv import load_dotenv
+from pandasai import SmartDataframe
+from pandasai.llm.google_gemini import GoogleGemini
 
+# Load environment variables
 load_dotenv()
+
+# Initialize Flask app
 app = Flask(__name__)
 CORS(app)
 
-# # Connect to MongoDB
-# client = MongoClient(os.getenv("MONGO_URI")) 
-#                    # or use your MongoDB Atlas URI
-
-
+# MongoDB configuration
 MONGO_URI = os.getenv("MONGO_URI")
-
 client = MongoClient(MONGO_URI, tlsCAFile=certifi.where())
 db = client["auth_db"]
 users_collection = db["users"]
-matplotlib.use('Agg')  # Prevents GUI errors
 
-# === Mongo Signup ===
+# Configure matplotlib to prevent GUI errors
+matplotlib.use('Agg')
+
+# User signup endpoint
 @app.route('/signup', methods=['POST'])
 def signup():
     data = request.json
@@ -71,7 +65,7 @@ def signup():
 
 
 
-# === Mongo Login ===
+# User login endpoint
 @app.route('/login', methods=['POST'])
 def login():
     data = request.json
@@ -95,9 +89,8 @@ def login():
 
 
 
-# Load environment variables
-
-GOOGLE_API_KEY=os.getenv("GOOGLE_API_KEY")
+# Configure Google Gemini API
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 genai.configure(api_key=GOOGLE_API_KEY)
 
 llm = genai.GenerativeModel(model_name="gemini-2.5-flash")
@@ -275,21 +268,22 @@ AI: SHOW TABLES;
 """
 
 
-MYSQL_HOST=os.getenv("MYSQL_HOST")
-MYSQL_USER=os.getenv("MYSQL_USER")
-MYSQL_PASSWORD=os.getenv("MYSQL_PASSWORD")
-MYSQL_DATABASE=os.getenv("MYSQL_DATABASE")
+# MySQL configuration
+MYSQL_HOST = os.getenv("MYSQL_HOST")
+MYSQL_USER = os.getenv("MYSQL_USER")
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD")
+MYSQL_DATABASE = os.getenv("MYSQL_DATABASE")
 
-# === MySQL Config ===
 MYSQL_CONFIG = {
     "host": MYSQL_HOST,
     "user": MYSQL_USER,
-    "password": MYSQL_PASSWORD,  # Replace with your password
-    "database": MYSQL_DATABASE,   # Replace with your DB
+    "password": MYSQL_PASSWORD,
+    "database": MYSQL_DATABASE,
     "charset": "utf8mb4"
 }
 
 
+# Initialize SQLite database
 def init_db():
     with closing(sqlite3.connect("database.db")) as conn, closing(conn.cursor()) as cursor:
         cursor.executescript('''
@@ -310,19 +304,7 @@ def init_db():
         ''')
         conn.commit()
 
-
-
-
-
-
-# # Snowflake connection management
-# def get_snowflake_connection():
-#     try:
-#         return snowflake.connector.connect(**SNOWFLAKE_CONFIG)
-#     except snowflake.connector.errors.Error as e:
-#         logging.error(f"Snowflake connection error: {e}")
-#         return None
-# === MySQL Connection ===
+# MySQL connection management
 def get_mysql_connection():
     try:
         return pymysql.connect(**MYSQL_CONFIG)
@@ -335,35 +317,9 @@ def get_mysql_connection():
 
 
 
-# def execute_snowflake_query(query,row=None):
-#     conn = get_snowflake_connection()
-   
-#     if not conn:
-#         return {"error": "Failed to connect to Snowflake."}, 500
-
-#     try:
-#         with conn.cursor() as cursor:
-#             cursor.execute(query)
-#             columns = [desc[0] for desc in cursor.description]  # Extract column names
-#             if row:
-#                 results = cursor.fetchall()[:row]
-#             else:
-#                 results = cursor.fetchall()
-#             # Convert results into list of dictionaries (column_name -> value)
-#             formatted_results = [dict(zip(columns, row)) for row in results]
-
-#             return {"results": formatted_results}
-#     except snowflake.connector.errors.ProgrammingError as e:
-#         logging.error(f"Snowflake query error: {e}")
-#         return {"error": "Invalid SQL query."}, 400
-#     except Exception as e:
-#         logging.error(f"Unexpected error: {e}")
-#         return {"error": "An unexpected error occurred."}, 500
-#     finally:
-#         conn.close()
-
+# Execute MySQL query
 def execute_mysql_query(query, row=None):
-    conn = get_mysql_connection()  # Ensure you have the get_mysql_connection() function from previous code
+    conn = get_mysql_connection()
 
     if not conn:
         return {"error": "Failed to connect to MySQL."}, 500
@@ -393,7 +349,8 @@ def execute_mysql_query(query, row=None):
 
 
 
-def save_message(conversation_id, role, content,type="system"):
+# Save message to database
+def save_message(conversation_id, role, content, type="system"):
     try:
         with closing(sqlite3.connect("database.db")) as conn, closing(conn.cursor()) as cursor:
             cursor.execute("""
@@ -409,6 +366,7 @@ def save_message(conversation_id, role, content,type="system"):
 
 
 
+# Start a new conversation
 @app.route("/start_conversation", methods=["POST"])
 def start_conversation():
     try:
@@ -425,17 +383,17 @@ def start_conversation():
 
 
 
+# Get conversation history grouped by weeks
 @app.route("/conversation_history", methods=["GET"])
 def get_conversation_history():
     try:
-        num_weeks = int(request.args.get("weeks", 5))  # Default to last 5 weeks
+        num_weeks = int(request.args.get("weeks", 5))
         today = datetime.today()
         start_of_this_week = today - timedelta(days=today.weekday())
 
         with sqlite3.connect("database.db") as conn:
             cursor = conn.cursor()
             
-            # Fetch all conversations within the last N weeks
             min_date = start_of_this_week - timedelta(weeks=num_weeks)
             query = """
                 SELECT id, title, timestamp FROM conversations
@@ -462,7 +420,7 @@ def get_conversation_history():
                             week_mapping[week_label] = []
                         
                         week_mapping[week_label].append({"history": title, "id": conv_id})
-                        break  # Stop checking after finding the correct week
+                        break
 
             for week, historys in week_mapping.items():
                 history_list.append({"title": week, "historys": historys})
@@ -476,33 +434,29 @@ def get_conversation_history():
 
 
 
+# Generate SQL query from natural language
 @app.route("/generate_sql", methods=["POST"])
 def generate_sql():
     conversation_id = request.json.get("conversation_id")
     user_query = request.json.get("query")
 
     if not conversation_id:
-        # Create a new conversation if no conversation_id is provided
         with closing(sqlite3.connect("database.db")) as conn, closing(conn.cursor()) as cursor:
             cursor.execute("INSERT INTO conversations (title, timestamp) VALUES (?, ?)",
                            (str(user_query.split(" ")[:2][0]+ " " +user_query.split(" ")[:2][1]) if len(user_query.split(" "))>2 else user_query, datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
             conversation_id = cursor.lastrowid
             conn.commit()
 
-    # Retrieve past conversation messages
     messages = get_conversation1(conversation_id)
 
-    # If no previous messages, start with system message
     if not messages:
         save_message(conversation_id, "system", system_prompt, "system")
         messages = get_conversation1(conversation_id)
 
-    # Append user query
     save_message(conversation_id, "user", user_query, "query")
     messages.append({"role": "user", "content": user_query})
 
     try:
-        # Convert message list to Gemini format
         gemini_messages = []
         for msg in messages:
             if msg["role"] == "system":
@@ -511,13 +465,11 @@ def generate_sql():
                 gemini_messages.append(msg["content"])
 
         model = genai.GenerativeModel("gemini-2.5-flash")
-        gen_config=genai.GenerationConfig( temperature=0.25)  # Set your desired temperature value (e.g., 0.0 to 1.0)
-        response = model.generate_content(gemini_messages,generation_config=gen_config)
-        #look at the generated response to debug
-        print("gemini response:",response)
+        gen_config = genai.GenerationConfig(temperature=0.25)
+        response = model.generate_content(gemini_messages, generation_config=gen_config)
+        print("gemini response:", response)
 
         sql_query = response.text.strip().split("\n\n")[0]
-        # check the final query which is sent to the database
         
         if '```' in sql_query:
             sql_query = re.sub(r"```sql\s*|```", "", sql_query, flags=re.IGNORECASE).strip()
@@ -532,8 +484,9 @@ def generate_sql():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     
+# Retrieve conversation messages
 def get_conversation1(conversation_id):
-    """Retrieve messages from the database and format them correctly for OpenAI API."""
+    """Retrieve messages from the database and format them for the API"""
     try:
         with closing(sqlite3.connect("database.db")) as conn, closing(conn.cursor()) as cursor:
             cursor.execute("""
@@ -541,10 +494,9 @@ def get_conversation1(conversation_id):
             """, (conversation_id,))
             messages = cursor.fetchall()
         
-        # Convert tuples into a list of dicts
         formatted_messages = [{"role": row[0], "content": row[1]} for row in messages]
 
-        return formatted_messages  # ✅ Correctly formatted for OpenAI
+        return formatted_messages
     except sqlite3.Error:
         return []
 
@@ -554,6 +506,7 @@ def get_conversation1(conversation_id):
 
 
 
+# Execute SQL query
 @app.route("/execute_query", methods=["POST"])
 def execute_query():
     sql_query = request.json.get("query")
@@ -561,7 +514,7 @@ def execute_query():
     print(sql_query)
     if not (sql_query.lower().startswith("select") or sql_query.lower().startswith("show") or sql_query.lower().startswith("with")):
         return jsonify({"error": "Only SELECT queries are allowed."}), 400
-    response = execute_mysql_query(sql_query,row)  # Execute query
+    response = execute_mysql_query(sql_query, row)
     return jsonify(response)
 
 
@@ -571,6 +524,7 @@ def execute_query():
 
 
 
+# Get conversation by ID
 @app.route("/conversation/<int:id>", methods=["GET"])
 def get_conversation(id):
     try:
@@ -619,11 +573,11 @@ def get_conversation(id):
 
 
 
+# Generate chart from SQL query results
 @app.route("/generate_chart", methods=["POST"])
 def generate_chart():
-    """ Handle chart generation request with error handling """
+    """Handle chart generation request with error handling"""
     try:
-        # Parse JSON input safely
         data = request.get_json(force=True, silent=True)
         if not data:
             return jsonify({"error": "Invalid or missing JSON payload"}), 400
@@ -641,20 +595,16 @@ def generate_chart():
 
         print(f"Received data: {data}, num_rows type: {type(num_rows)}")
 
-        # Convert table data to DataFrame
         df = pd.DataFrame(table["results"])
         print(df)
         row_count = len(df)
 
-        # Validate row count for certain chart types
         if isinstance(num_rows, str) and num_rows.lower() == "all":
             if row_count > 50 and chart_type in ["Histogram", "Bar Chart", "Line Chart", "Pie Chart"]:
                 return jsonify({"warning": f"{chart_type} cannot display more than 50 rows. Your dataset has {row_count} rows."}), 200
 
-        # Generate the prompt for AI-based chart generation
-        ques = f"Create a {chart_type} using {'all rows' if num_rows.lower() == 'all' else f'the {num_rows} rows'} of the dataset, analyse the data and put a chart which completes the colour scheme Hexcode:200695, if more colors are needed to better visualize choose colors that compliment the provided hexcode. When mapping labels make sure that the chart produced is meaningful and easy to understand."       
+        ques = f"Create a {chart_type} using {'all rows' if num_rows.lower() == 'all' else f'the {num_rows} rows'} of the dataset, analyse the data and put a chart which completes the colour scheme Hexcode:200695, if more colors are needed to better visualize choose colors that compliment the provided hexcode. When mapping labels make sure that the chart produced is meaningful and easy to understand."
         print(ques)
-        # AI-Based Smart DataFrame Processing
         df = SmartDataframe(df, config={"llm": pandasai_llm})
 
         chart_path = os.path.join(os.getcwd(), 'exports', 'charts', 'temp_chart.png')
@@ -667,7 +617,6 @@ def generate_chart():
         try:
             result = df.chat(ques)
         except Exception as ai_error:
-            # Fallback: PandasAI might fail validation, but matplotlib still generated the plot!
             fig = plt.gcf()
             if fig and fig.axes:
                 print("PandasAI validation failed, but grabbing generated plot from plt.gcf()")
@@ -677,7 +626,6 @@ def generate_chart():
                 result = chart_path
             else:
                 print(f"PandasAI completely failed (quota/timeout). Using hardcoded fallback chart generator. Error: {str(ai_error)}")
-                # Hardcoded fallback chart generator
                 try:
                     plt.figure(figsize=(10, 6))
                     if len(df.columns) >= 2:
@@ -709,7 +657,7 @@ def generate_chart():
         encoded_image = None
 
         if isinstance(result, str):
-            if os.path.isfile(result):  # Check if result is a valid file path
+            if os.path.isfile(result):
                 print(result)
                 with open(result, "rb") as image_file:
                     encoded_image = base64.b64encode(image_file.read()).decode("utf-8")
@@ -743,15 +691,13 @@ def generate_chart():
 
 
 
+# Clear conversation and its messages
 @app.route("/clear_conversation", methods=["POST"])
 def clear_conversation():
     conversation_id = request.json.get("conversation_id")
     try:
         with closing(sqlite3.connect("database.db")) as conn, closing(conn.cursor()) as cursor:
-            # Enable foreign key constraints
             cursor.execute("PRAGMA foreign_keys = ON;")
-
-            # Delete conversation (will also delete messages due to ON DELETE CASCADE)
             cursor.execute("DELETE FROM conversations WHERE id = ?", (conversation_id,))
             conn.commit()
 
